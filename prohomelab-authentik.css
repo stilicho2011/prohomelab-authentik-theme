@@ -1,0 +1,405 @@
+/*
+ * ProHomeLab - тема authentik по брендбуку 2.2
+ * Вставлять целиком: System - Brands - Edit - Branding settings - Custom CSS
+ * Проверено по исходникам authentik 2026.8.5
+ *
+ * Расцветка - «тихий» интерфейс, цвет держат фон, логотип и одна кнопка:
+ * - графит - фон и панели;
+ * - ссылки и контурные кнопки нейтральные, светло-серые и белые;
+ * - mint - только тонкие детали: подчеркивание ссылок, фокус полей, наведение
+ *   на контурные кнопки, активный пункт меню. Cyan и lime отдельно не используются,
+ *   только внутри градиента;
+ * - фирменный градиент cyan - mint - lime - только линии: верхний край панели входа
+ *   и полоски прогресса;
+ * - янтарь - точка: главная кнопка и светодиод-бейдж уведомлений.
+ *
+ * Правила для правки:
+ * - не использовать символы "больше", "меньше" и амперсанд, даже в комментариях:
+ *   authentik экранирует их при вставке в страницу, и правило ломается;
+ * - менять в первую очередь переменные --phl-* ниже, остальное на них ссылается.
+ */
+
+/* Шрифты брендбука. Работает только на уровне документа, в shadow DOM @import
+   игнорируется (в консоли будет предупреждение, это нормально).
+   По одному семейству на строку: амперсанд в адресе authentik бы испортил. */
+@import url("https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500");
+
+/* ===== 1. Токены бренда ===== */
+
+:root {
+    /* фон и поверхности */
+    --phl-rack-deep: #0E1113;
+    --phl-graphite: #15191B;
+    --phl-panel: #1D2225;
+    --phl-rack: #23282C;
+    --phl-line: #2D3438;
+
+    /* фирменная линия; mint - цвет интерфейса */
+    --phl-cyan: #27C8F0;
+    --phl-mint: #5BE8D2;
+    --phl-lime: #8FE86E;
+    --phl-signature: linear-gradient(90deg, #27C8F0, #5BE8D2, #8FE86E);
+    --phl-signature-px: 3px;
+    --phl-ui: var(--phl-mint);
+
+    /* янтарь - точка: главная кнопка и бейдж */
+    --phl-amber: #F0A332;
+    --phl-amber-deep: #B86F0A;
+    --phl-ink: #15191B;
+    --phl-glow: 0 0 24px rgba(240, 163, 50, .40);
+
+    /* текст */
+    --phl-text: #FFFFFF;
+    --phl-text-2: #C9D0D4;
+    --phl-muted: #98A2A7;
+
+    /* функциональные */
+    --phl-ok: #5CC27C;
+    --phl-alert: #FF3949;
+
+    /* карточка входа: rgba(29,34,37,.85) + граница rgba(201,208,212,.14) */
+    --phl-card-bg: rgba(29, 34, 37, .85);
+    --phl-card-border: rgba(201, 208, 212, .14);
+    --phl-radius: 14px;
+    --phl-radius-control: 8px;
+
+    /* шрифты */
+    --phl-font-head: "Geologica", "Segoe UI", sans-serif;
+    --phl-font-body: "Geologica", "Segoe UI", sans-serif;
+    --phl-font-mono: "JetBrains Mono", Consolas, monospace;
+
+    --ak-font-family-sans-serif: var(--phl-font-body);
+    --ak-font-family-heading: var(--phl-font-head);
+    --ak-font-family-monospace: var(--phl-font-mono);
+    --pf-global--FontFamily--sans-serif: var(--phl-font-body);
+    --pf-global--FontFamily--heading--sans-serif: var(--phl-font-head);
+    --pf-global--FontFamily--monospace: var(--phl-font-mono);
+
+    --pf-global--success-color--100: var(--phl-ok);
+    --pf-global--danger-color--100: var(--phl-alert);
+}
+
+/* ===== 2. Темная тема - основная для бренда ===== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* цвет интерфейса. Темная тема authentik задает эти переменные на
+       html[data-theme], поэтому они здесь, а не в :root */
+    --pf-global--primary-color--100: var(--phl-ui);
+    --pf-global--primary-color--200: var(--phl-ui);
+    --pf-global--primary-color--300: var(--phl-ui);
+    --pf-global--primary-color--dark-100: var(--phl-ui);
+    --pf-global--primary-color--light-100: var(--phl-ui);
+    --pf-global--active-color--100: var(--phl-ui);
+    /* акцент authentik: активный пункт бокового меню (по умолчанию красный) */
+    --ak-accent: var(--phl-ui);
+
+    --pf-global--BackgroundColor--100: var(--phl-panel);
+    --pf-global--BackgroundColor--150: var(--phl-rack);
+    --pf-global--BackgroundColor--200: var(--phl-graphite);
+    --pf-global--BackgroundColor--300: var(--phl-rack);
+    --pf-global--BackgroundColor--400: var(--phl-line);
+    --pf-global--BackgroundColor--light-100: var(--phl-panel);
+    --pf-global--BackgroundColor--light-200: var(--phl-graphite);
+    --pf-global--BackgroundColor--light-300: var(--phl-rack);
+    --pf-global--BackgroundColor--dark-100: var(--phl-panel);
+    --pf-global--BackgroundColor--dark-200: var(--phl-line);
+    --pf-global--BackgroundColor--dark-300: var(--phl-rack);
+    --pf-global--BackgroundColor--dark-400: var(--phl-line);
+
+    --pf-global--BorderColor--100: var(--phl-line);
+    --pf-global--BorderColor--200: #3B4449;
+    --pf-global--BorderColor--300: var(--phl-line);
+
+    --pf-global--Color--100: var(--phl-text);
+    --pf-global--Color--200: var(--phl-muted);
+    --pf-global--Color--light-100: var(--phl-text);
+    --pf-global--Color--light-200: var(--phl-text-2);
+
+    /* ссылки светло-серые с mint-подчеркиванием, при наведении белые */
+    --pf-global--link--Color: var(--phl-text-2);
+    --pf-global--link--Color--hover: var(--phl-text);
+    --pf-global--link--Color--light: var(--phl-text-2);
+    --pf-global--link--Color--light--hover: var(--phl-text);
+    --pf-global--link--Color--dark: var(--phl-text-2);
+    --pf-global--link--Color--dark--hover: var(--phl-text);
+    --pf-global--link--Color--visited: var(--phl-text-2);
+    --phl-link-underline: rgba(91, 232, 210, .55);
+
+    /* контурные кнопки: белый текст, графитовая рамка, mint при наведении */
+    --phl-outline-text: var(--phl-text);
+    --phl-outline-border: rgba(201, 208, 212, .35);
+
+    --phl-input-bg: var(--phl-graphite);
+    --phl-input-border: var(--phl-line);
+    --phl-text-main: var(--phl-text);
+    --phl-text-sub: var(--phl-muted);
+}
+
+/* ===== 3. Светлая тема (по палитре brand.json - light) ===== */
+
+html:not([data-theme="dark"]) {
+    /* mint на белом не читается, поэтому затемненный cyan, контраст около 5:1 */
+    --phl-ui: #0B7A93;
+    --pf-global--primary-color--100: var(--phl-ui);
+    --pf-global--active-color--100: var(--phl-ui);
+    --ak-accent: var(--phl-ui);
+
+    --pf-global--BackgroundColor--100: #FFFFFF;
+    --pf-global--BackgroundColor--200: #F3F4F2;
+    --pf-global--BorderColor--100: #D9DDDA;
+    --pf-global--Color--100: #1B1F22;
+    --pf-global--Color--200: #5D666C;
+    --pf-global--link--Color: var(--phl-ui);
+    --pf-global--link--Color--hover: var(--phl-ui);
+    --pf-global--link--Color--visited: var(--phl-ui);
+    --phl-link-underline: rgba(11, 122, 147, .45);
+    --phl-outline-text: #1B1F22;
+    --phl-outline-border: #C3C9C5;
+
+    --phl-card-bg: rgba(255, 255, 255, .92);
+    --phl-card-border: #D9DDDA;
+    --phl-input-bg: #FFFFFF;
+    --phl-input-border: #D9DDDA;
+    --phl-text-main: #1B1F22;
+    --phl-text-sub: #5D666C;
+}
+
+/* ===== 4. Страница и фон ===== */
+
+/* цвет под картинкой фона, пока она грузится */
+body {
+    background-color: var(--phl-rack-deep);
+}
+
+/* ===== 5. Карточка входа (внутри ak-flow-executor) ===== */
+
+.pf-c-login[data-layout] {
+    --ak-c-login__main--BackgroundColor: var(--phl-card-bg);
+    --ak-c-login__main--Color: var(--phl-text-main);
+    --ak-c-login__main--BoxShadow: 0 24px 64px rgba(0, 0, 0, .55);
+    --ak-c-login__footer--Color: var(--phl-text-2);
+}
+
+/* фирменная линия по верхнему краю панели входа */
+.pf-c-login__main {
+    position: relative;
+    border: 1px solid var(--phl-card-border);
+    background-image: var(--phl-signature);
+    background-size: 100% var(--phl-signature-px);
+    background-repeat: no-repeat;
+    background-position: top left;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* плавающая карточка: скругление; боковая панель (sidebar) остается прямой */
+.pf-c-login__main:not([data-layout^="sidebar"]) {
+    border-radius: var(--phl-radius);
+}
+
+.pf-c-login__main[data-layout^="sidebar"] {
+    border-block: 0;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .pf-c-login[data-layout] {
+        --ak-c-login__main--BackgroundColor: var(--phl-panel);
+    }
+    .pf-c-login__main {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* логотип в шапке карточки: горизонтальный локап или знак */
+.pf-c-login__main-header .branding-logo {
+    max-height: 3.5rem;
+    max-width: 80%;
+    width: auto;
+    height: auto;
+}
+
+/* ===== 6. Типографика ===== */
+
+.pf-c-title,
+.pf-c-login__main-header h1,
+.pf-c-login__main-header-desc {
+    font-family: var(--phl-font-head);
+    letter-spacing: -.01em;
+}
+
+.pf-c-title.pf-m-3xl,
+.pf-c-title.pf-m-2xl {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--phl-text-main);
+}
+
+.pf-c-form__label,
+.pf-c-form__label-text {
+    font-family: var(--phl-font-body);
+    font-weight: 500;
+    color: var(--phl-text-sub);
+}
+
+code,
+pre,
+.pf-c-code-block {
+    font-family: var(--phl-font-mono);
+}
+
+/* обычные текстовые ссылки (без классов) - тонкое цветное подчеркивание,
+   чтобы серая ссылка читалась как ссылка. Меню и кнопки с классами не трогаются */
+a:not([class]) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--phl-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* ===== 7. Поля ввода ===== */
+
+.pf-c-form-control {
+    --pf-c-form-control--BackgroundColor: var(--phl-input-bg);
+    --pf-c-form-control--BorderTopColor: var(--phl-input-border);
+    --pf-c-form-control--BorderRightColor: var(--phl-input-border);
+    --pf-c-form-control--BorderBottomColor: var(--phl-input-border);
+    --pf-c-form-control--BorderLeftColor: var(--phl-input-border);
+    --pf-c-form-control--hover--BorderBottomColor: var(--phl-ui);
+    --pf-c-form-control--focus--BorderBottomColor: var(--phl-ui);
+    --pf-c-form-control--Color: var(--phl-text-main);
+    border-radius: var(--phl-radius-control);
+    font-family: var(--phl-font-body);
+}
+
+/* выпадающий список select: системное меню иначе рисуется белым со светлым текстом */
+select,
+select option,
+select optgroup {
+    background-color: var(--phl-input-bg);
+    color: var(--phl-text-main);
+}
+
+select option:checked {
+    background-color: var(--phl-line);
+    color: var(--phl-text-main);
+}
+
+.pf-c-form-control:focus,
+.pf-c-form-control:focus-within {
+    outline: 2px solid var(--phl-ui);
+    outline-offset: 1px;
+}
+
+/* ===== 8. Кнопки и бейджи ===== */
+
+/* главная кнопка - янтарная точка, темный текст */
+.pf-c-button.pf-m-primary {
+    --pf-c-button--m-primary--BackgroundColor: var(--phl-amber);
+    --pf-c-button--m-primary--Color: var(--phl-ink);
+    --pf-c-button--m-primary--hover--BackgroundColor: var(--phl-amber);
+    --pf-c-button--m-primary--hover--Color: var(--phl-ink);
+    --pf-c-button--m-primary--focus--BackgroundColor: var(--phl-amber);
+    --pf-c-button--m-primary--focus--Color: var(--phl-ink);
+    --pf-c-button--m-primary--active--BackgroundColor: var(--phl-amber-deep);
+    --pf-c-button--m-primary--active--Color: var(--phl-ink);
+    border-radius: var(--phl-radius-control);
+    font-family: var(--phl-font-body);
+    font-weight: 600;
+    transition: box-shadow .3s ease;
+}
+
+.pf-c-button.pf-m-primary:hover,
+.pf-c-button.pf-m-primary:focus-visible {
+    box-shadow: var(--phl-glow);
+}
+
+/* второстепенные кнопки - нейтральный контур, mint при наведении. Сюда же
+   «User interface» и «Интерфейс администратора» в шапке. Цвета заданы явно:
+   в темной теме authentik подменяет для них primary-color на свой голубой */
+.pf-c-button.pf-m-secondary {
+    --pf-c-button--m-secondary--Color: var(--phl-outline-text);
+    --pf-c-button--m-secondary--after--BorderColor: var(--phl-outline-border);
+    --pf-c-button--m-secondary--hover--Color: var(--phl-outline-text);
+    --pf-c-button--m-secondary--hover--after--BorderColor: var(--phl-ui);
+    --pf-c-button--m-secondary--focus--Color: var(--phl-outline-text);
+    --pf-c-button--m-secondary--focus--after--BorderColor: var(--phl-ui);
+    --pf-c-button--m-secondary--active--Color: var(--phl-outline-text);
+    --pf-c-button--m-secondary--active--after--BorderColor: var(--phl-ui);
+}
+
+/* у кнопок-ссылок authentik при наведении включает подчеркивание - убираем */
+a.pf-c-button.pf-m-secondary:hover {
+    text-decoration: none;
+}
+
+.pf-c-button.pf-m-secondary,
+.pf-c-button.pf-m-tertiary,
+.pf-c-button.pf-m-secondary::after,
+.pf-c-button.pf-m-tertiary::after {
+    border-radius: var(--phl-radius-control);
+}
+
+/* колокольчик уведомлений - янтарный светодиод, темная цифра */
+.pf-c-notification-badge {
+    --pf-c-notification-badge--m-unread--Color: var(--phl-ink);
+    --pf-c-notification-badge--m-unread--after--BackgroundColor: var(--phl-amber);
+    --pf-c-notification-badge--m-unread--hover--after--BackgroundColor: var(--phl-amber-deep);
+}
+
+/* полоски прогресса - фирменная линия: «Apps with most usage» и прогресс-бары authentik */
+progress {
+    -webkit-appearance: none;
+    appearance: none;
+    accent-color: var(--phl-mint);
+    height: .5rem;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: var(--phl-line);
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--phl-line);
+    border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+    background-image: var(--phl-signature);
+    border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+    background-image: var(--phl-signature);
+    border-radius: 999px;
+}
+
+:root,
+html[data-theme="dark"] {
+    --ak-c-progress__bar--before--BackgroundColor: var(--phl-mint);
+}
+
+/* иконки внешних источников входа - официальный ::part */
+ak-flow-executor::part(challenge-source-icon) {
+    border-radius: 6px;
+}
+
+/* ===== 9. Подвал и выбор языка ===== */
+
+ak-flow-executor::part(footer) {
+    font-family: var(--phl-font-body);
+}
+
+ak-flow-executor::part(locale-select) {
+    font-family: var(--phl-font-mono);
+    letter-spacing: .05em;
+}
+
+/* Скрыть выбор языка, если интерфейс всегда на одном языке:
+ak-flow-executor::part(locale-select) {
+    display: none;
+}
+*/
